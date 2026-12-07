@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head th:replace="~{fragments :: head('Quản lý Category')}"></head>
+<body th:attr="data-mode=${mode},data-page='category'">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Category <span class="badge text-bg-info" th:text="${mode == 'rest' ? 'REST + AJAX' : 'GraphQL + AJAX'}"></span></h4>
+    <button id="btnAdd" class="btn btn-success">+ Thêm Category</button>
+  </div>
+  <form id="searchForm" class="input-group mb-3">
+    <input id="keyword" class="form-control" placeholder="Tìm theo tên...">
+    <button class="btn btn-outline-primary">Tìm</button>
+  </form>
+  <div id="alert" class="alert alert-danger d-none"></div>
+  <table class="table table-striped align-middle">
+    <thead><tr><th>Id</th><th>Icon</th><th>Tên</th><th style="width:140px">Thao tác</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <nav><ul id="pager" class="pagination"></ul></nav>
+</main>
+
+<div class="modal fade" id="formModal" tabindex="-1">
+  <div class="modal-dialog">
+    <form id="form" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">Category</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="f_id">
+        <div class="mb-3">
+          <label class="form-label" for="f_name">Tên Category</label>
+          <input class="form-control" id="f_name" required>
+        </div>
+        <div class="mb-3" th:if="${mode == 'rest'}">
+          <label class="form-label" for="f_file">Icon (file ảnh)</label>
+          <input type="file" class="form-control" id="f_file" accept="image/*">
+        </div>
+        <div class="mb-3" th:if="${mode == 'graphql'}">
+          <label class="form-label" for="f_iconName">Icon (tên file, GraphQL không upload file)</label>
+          <input class="form-control" id="f_iconName">
+        </div>
+        <div id="formError" class="text-danger"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

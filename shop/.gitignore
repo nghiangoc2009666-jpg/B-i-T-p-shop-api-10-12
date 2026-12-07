@@ -1,0 +1,9 @@
+target/
+data/
+uploads/
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
